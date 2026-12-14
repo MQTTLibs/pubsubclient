@@ -21,6 +21,17 @@ a server that supports MQTT.
 The library comes with a number of example sketches. See File > Examples > PubSubClient
 within the Arduino application.
 
+Contributors can exercise the publish, receive and subscription paths on a
+development machine with `make -C tests test`. See the [host test guide](tests/README.md).
+
+To display simulator readings on an Ethernet-equipped Arduino, open
+[`mqtt_basic`](examples/mqtt_basic/mqtt_basic.ino), set the broker and board
+addresses for your test network, and change its subscription from `inTopic`
+to `lab/sensors/+/telemetry`. After the serial monitor shows `connected` at
+57600 baud, run `mqtt-sim --host BROKER_HOST --devices 1 --count 1` on the
+same network. The sketch prints the topic and JSON payload. Both clients
+need a broker reachable from the board.
+
 Full API documentation is available here: https://pubsubclient.knolleary.net
 
 ## Limitations

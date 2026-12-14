@@ -26,7 +26,11 @@ depends on.
 
 ### Running
 
-Build the tests using the provided `Makefile`:
+From the repository root, build and run all five host suites:
+
+    make -C tests test
+
+To build the executables without running them, change to `tests/` and run:
 
     $ make
 

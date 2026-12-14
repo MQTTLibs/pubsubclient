@@ -8,16 +8,17 @@ PSC_FILE=../src/PubSubClient.cpp
 CC=g++
 CFLAGS=-I${SRC_PATH}/lib -I../src
 
+.PHONY: all clean test
 all: $(TEST_BIN)
 
-${OUT_PATH}/%: ${SRC_PATH}/%.cpp ${PSC_FILE} ${SHIM_FILES}
+${OUT_PATH}/%: ${SRC_PATH}/%.cpp ${PSC_FILE} ${SHIM_FILES} $(wildcard ${SRC_PATH}/lib/*.h ../src/*.h)
 	mkdir -p ${OUT_PATH}
-	${CC} ${CFLAGS} $^ -o $@
+	${CC} ${CFLAGS} $(filter %.cpp,$^) -o $@
 
 clean:
 	@rm -rf ${OUT_PATH}
 
-test:
+test: all
 	@bin/connect_spec
 	@bin/publish_spec
 	@bin/receive_spec
